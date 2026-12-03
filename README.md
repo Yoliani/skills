@@ -53,6 +53,11 @@ Skills for daily code work.
 - **[web-browser](./skills/engineering/web-browser/SKILL.md)** — Drive real Chrome over the DevTools Protocol: navigate, evaluate JS, screenshot, emulate mobile devices, dismiss cookie banners, and tail console/network logs.
 - **[herdr-relay](./skills/engineering/herdr-relay/SKILL.md)**: Orchestrate a task across Herdr agents: map the fog with the user, hand a brief to an implementer (`pi`, or `amp` on request), and have a separate `pi` review the choices and the implementation until the review comes back clean. Routes each piece of work to a Herdr pane, a subagent, or a dispatched session, and works whether the orchestrator is Claude Code, `amp`, `pi`, or `omp`.
 
+- **[simplification-pass](./skills/engineering/simplification-pass/SKILL.md)** — After a diff exists, look for simplification opportunities that result in net less code: drop overdefensive validations, overly generalized or one-time-use helpers, and tests that are redundant or not valuable enough. If there are none, say so.
+- **[incremental-commits](./skills/engineering/incremental-commits/SKILL.md)** — Break finished work into incremental commits stacked on each other. Each commit should ship reviewable incremental work — not tiny one-liners, and not one mega commit.
+- **[api-documentation-pass](./skills/engineering/api-documentation-pass/SKILL.md)** — Do an inline API and documentation pass on a diff, written as if it were public developer documentation, and check that new or changed names are idiomatic (Go in the original wording; use the project's language otherwise).
+- **[trusted-agent-handoff](./skills/engineering/trusted-agent-handoff/SKILL.md)** — When a plan is agreed, write a markdown handoff for another highly capable, trusted agent that the user can copy and paste. Don't be overly defensive; trust the agent.
+
 ### Productivity
 
 General workflow tools, not code-specific.
@@ -73,3 +78,5 @@ Tied to my own setup and voice.
 The four `pixel-art-*` skills are copied from [willibrandon/pixel-plugin](https://github.com/willibrandon/pixel-plugin) (MIT) and require its Aseprite MCP server to be configured.
 
 The `native-web-search` and `web-browser` skills are adapted from [mitsuhiko/agent-stuff](https://github.com/mitsuhiko/agent-stuff).
+
+The `simplification-pass`, `incremental-commits`, `api-documentation-pass`, and `trusted-agent-handoff` skills are Mitchell Hashimoto's prompts from [jules' SMYS S2E1](https://x.com/julia_rosenberg/status/2128238922417557967), transcribed verbatim from the Notes screenshot shared by [@andreistoica_](https://x.com/andreistoica_/status/2128243540950163620).

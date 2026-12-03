@@ -14,14 +14,18 @@
     "remote-execution"
   ],
   "skills": [
+    "./skills/engineering/api-documentation-pass",
     "./skills/engineering/crabbox-setup",
     "./skills/engineering/crabbox-usage",
     "./skills/engineering/herdr-relay",
+    "./skills/engineering/incremental-commits",
     "./skills/engineering/native-web-search",
     "./skills/engineering/plane",
     "./skills/engineering/posthog",
     "./skills/engineering/sentry",
+    "./skills/engineering/simplification-pass",
     "./skills/engineering/sonarqube",
+    "./skills/engineering/trusted-agent-handoff",
     "./skills/engineering/watching-videos",
     "./skills/engineering/web-browser",
     "./skills/productivity/show-me-your-work"
