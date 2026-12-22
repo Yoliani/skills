@@ -74,8 +74,11 @@ Tied to my own setup and voice.
 - **[pixel-art-animator](./skills/personal/pixel-art-animator/SKILL.md)** — Build sprite animations with frames, animation tags, and onion skinning.
 - **[pixel-art-professional](./skills/personal/pixel-art-professional/SKILL.md)** — Apply advanced techniques: dithering, palette optimization, anti-aliasing, outlining.
 - **[pixel-art-exporter](./skills/personal/pixel-art-exporter/SKILL.md)** — Export sprites to PNG, GIF, or spritesheets with JSON metadata for game engines.
+- **[making-kurzgesagt-style-videos](./skills/personal/making-kurzgesagt-style-videos/SKILL.md)**: Make an animated video in a Kurzgesagt-like style with every frame drawn in code, from an idea, a script, or a reference video. Includes the drawing engine, style and story guides, example scenes, and offline narration.
 
 The four `pixel-art-*` skills are copied from [willibrandon/pixel-plugin](https://github.com/willibrandon/pixel-plugin) (MIT) and require its Aseprite MCP server to be configured.
+
+The example scenes in `making-kurzgesagt-style-videos` are redrawn from [a video by @EmperorYTA](https://x.com/EmperorYTA/status/2135211998971355445); its [NOTICE](./skills/personal/making-kurzgesagt-style-videos/NOTICE) says what may be reused.
 
 The `native-web-search` and `web-browser` skills are adapted from [mitsuhiko/agent-stuff](https://github.com/mitsuhiko/agent-stuff).
 

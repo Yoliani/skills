@@ -1,0 +1,15 @@
+The ten scenes in examples/scene-*.js and the characters in examples/monster.js,
+examples/girl.js, and examples/whale.js are redrawn in code from a video posted
+by @EmperorYTA on X: https://x.com/EmperorYTA/status/2135211998971355445
+
+They are here to show how scenes and characters are built. The story, characters,
+and designs come from that video, so do not read this repository's MIT license
+as permission to reuse them in other work. examples/moon/ is original.
+
+This skill is not affiliated with or endorsed by Kurzgesagt. The name describes
+the visual style.
+
+Nothing below is stored in this repository; the scripts download it when run:
+- Fonts from https://github.com/google/fonts, under the SIL Open Font License.
+- The Kokoro voice model, under the Apache License 2.0, by way of
+  https://github.com/thewh1teagle/kokoro-onnx

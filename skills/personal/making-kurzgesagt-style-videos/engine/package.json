@@ -1,0 +1,6 @@
+{
+  "name": "film",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": { "@napi-rs/canvas": "^1.2.1" }
+}

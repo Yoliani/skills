@@ -1,0 +1,64 @@
+const L = require('../lib'), G = require('../rigs/girl'); const { C, limb, cloth } = G;
+const { lerp, clamp, inv, E, kf, wob, blink, at, fill, stroke, shape, softEdge, edge, dab, glow, blob, curve, ell, rr, tube, poly, rpoly, lg, rg, alpha, mix, layer, sparkle, Path2D } = L;
+const bg = c => { c.fillStyle = lg(c, 0, 0, 1920, 300, ['#260c72', '#2f0f7c', '#2a0d70']); c.fillRect(-200, -200, 2320, 1500); dab(c, 1200, 600, 900, 600, '#4a1a88', .5);
+  const D = '#210b62'; for (const [x, y, w] of [[-60, 256, 330], [-60, 520, 260]]) { fill(c, rr(x, y, w, 26, 4), D); } for (const [x, w, h] of [[6, 34, 160], [46, 24, 190], [76, 40, 150], [124, 26, 176]]) fill(c, rr(x, 256 - h * 0 + 26 + 40, w, h, 5), D); fill(c, ell(172, 196, 62, 62), D); fill(c, blob([[168, 140], [130, 90], [100, 80], [126, 124]]), D); fill(c, blob([[176, 140], [186, 70], [240, 40], [228, 100]]), D); };
+const table = c => { fill(c, rr(120, 1010, 120, 160, 10), '#1c0a52'); fill(c, rr(1690, 1010, 120, 160, 10), '#1c0a52');
+  shape(c, blob([[40, 912, .4], [60, 1000, .4], [400, 1040], [960, 1052], [1520, 1040], [1880, 1000, .4], [1902, 912, .4]]), '#4a1c4c', (c, p) => { softEdge(c, p, 0, -30, '#2a0e4c', .7, 6); dab(c, 900, 940, 640, 60, '#7a3148', .5); });
+  shape(c, ell(970, 906, 936, 46), '#8f3c42', (c, p) => { dab(c, 1080, 896, 760, 60, '#f0853c', .95); dab(c, 1120, 890, 420, 34, '#ffb15a', .8); softEdge(c, p, 0, 6, '#ffb070', .5, 3); softEdge(c, p, 0, -5, '#6a2a48', .7, 3); }); };
+const lampBack = c => { shape(c, blob([[1386, 150, .2], [1400, 70], [1470, 0], [1584, -30], [1700, 0], [1766, 70], [1778, 150, .2]]), '#1c1048', (c, p) => { softEdge(c, p, -40, 0, '#3a1f60', .6, 8); }); shape(c, ell(1582, 150, 194, 44), '#ffb055', (c, p) => { dab(c, 1582, 160, 150, 36, '#ffe3a0', .9); softEdge(c, p, 0, 12, '#d9703c', .6, 5); }); };
+const phone = c => { // rotary phone, origin at its base centre
+  const T = '#17908e', D = '#0c5670', Lt = '#3ed0b8';
+  for (let i = 0; i < 9; i++) stroke(c, ell(232 + Math.sin(i * 1.1) * 12, -150 + i * 24, 16, 13), '#120a44', 9);
+  shape(c, blob([[-196, -8, .3], [-182, -100], [-130, -200], [-80, -248, .4], [90, -248, .4], [144, -200], [196, -100], [206, -8, .3], [190, 4, .3], [-184, 4, .3]]), T, (c, p) => { softEdge(c, p, -60, 0, D, .75, 10); softEdge(c, p, 16, 10, Lt, .5, 6); softEdge(c, p, 0, -26, D, .6, 6); stroke(c, L.P('M-190,-34 L200,-34'), alpha(D, .7), 6); });
+  for (const x of [-64, 52]) fill(c, rr(x, -290, 26, 50, 5), '#0f4a68'); fill(c, rr(-40, -262, 96, 26, 4), '#1a1850');
+  shape(c, blob([[-226, -238], [-206, -300], [-140, -338], [0, -350], [150, -338], [218, -300], [240, -238], [204, -214], [152, -224], [122, -270, .5], [-104, -270, .5], [-136, -222], [-190, -210]]), T, (c, p) => { softEdge(c, p, -24, -26, D, .7, 8); softEdge(c, p, 8, 14, Lt, .8, 6); edge(c, p, 0, 6, '#8ff0d8', .5); });
+  at(c, -14, -132, c => { shape(c, ell(0, 0, 92, 84), '#0f6d7c', (c, p) => softEdge(c, p, 8, 8, '#0a4a64', .8, 5)); fill(c, ell(0, 0, 80, 73), '#1aa39a'); for (let i = 0; i < 11; i++) { const a = -2.2 + i * .52; shape(c, ell(Math.cos(a) * 62, Math.sin(a) * 56, 13, 12), '#f7dcae', (c, p) => softEdge(c, p, 3, 3, '#c99a8a', .6, 3)); } shape(c, ell(0, 0, 33, 30), '#8fe0c4', (c, p) => softEdge(c, p, -6, -8, '#3aa89a', .7, 4)); }); };
+const web = c => { const O = [1444, 640], E1 = [[1262, 872], [1310, 874], [1356, 876], [1398, 876], [1436, 850]], col = alpha('#f0c8e8', .55); E1.forEach(e => stroke(c, L.P(`M${O} Q${(O[0] + e[0]) / 2 + 10},${(O[1] + e[1]) / 2 + 14} ${e}`), col, 2.4)); for (let k = 1; k < 6; k++) for (let i = 0; i < 4; i++) { const f = k / 6 + .08, a = E1[i], b = E1[i + 1], p = [lerp(O[0], a[0], f), lerp(O[1], a[1], f)], q = [lerp(O[0], b[0], f), lerp(O[1], b[1], f)]; stroke(c, L.P(`M${p} Q${(p[0] + q[0]) / 2 + 4},${(p[1] + q[1]) / 2 - 12 * f} ${q}`), col, 2.2); } };
+function moth(c, x, y, s, t, r = 0) { const f = Math.abs(Math.sin(t * 24)); at(c, x, y, { s, r }, c => { for (const d of [-1, 1]) at(c, 0, 0, { sx: d * (.35 + .65 * f) }, c => { shape(c, blob([[2, 4, .3], [16, -26], [44, -38], [52, -20], [38, 4], [14, 10]]), '#fdf0c8', c => { fill(c, ell(36, -20, 7, 8), '#c9a070'); fill(c, ell(36, -20, 3, 4), '#6a4a5a'); }); shape(c, blob([[2, 6, .3], [26, 10], [34, 26], [22, 38], [6, 22]]), '#f4dba6', c => fill(c, ell(22, 24, 4, 5), '#c9a070')); }); fill(c, ell(0, 6, 5, 16), '#8a6248'); stroke(c, L.P('M-1,-8 Q-8,-22 -14,-22 M1,-8 Q8,-22 14,-22'), '#8a6248', 2.2); }); }
+function purse(c, t, sh) { // upside-down coin purse, mouth open to the lower left; origin at the hand
+  const w = Math.sin(t * 46) * sh;
+  at(c, 0, 0, { r: w * .05 }, c => {
+    shape(c, blob([[-56, 10], [40, 0], [84, 26], [108, 90], [118, 170], [112, 214, .3], [30, 214], [-60, 178], [-104, 150, .3], [-84, 80]]), '#ea4a3c', (c, p) => { softEdge(c, p, -30, -6, '#a92340', .7, 8); softEdge(c, p, 14, 14, '#ff8a5c', .5, 5); for (const a of [-24, 6, 36]) stroke(c, curve([[a, 24], [a * 1.4 - 4, 70], [a * 1.8, 118]]), alpha('#a92340', .45), 6); });
+    fill(c, L.rpoly([[-114, 152], [-46, 108], [122, 214], [92, 262], [-20, 236]], 14), '#f7a47c'); shape(c, L.rpoly([[-90, 156], [-42, 124], [98, 212], [78, 244], [-14, 222]], 10), '#5e1238', (c, p) => { softEdge(c, p, 0, 26, '#2e0830', .8, 6); }); stroke(c, L.rpoly([[-114, 152], [-46, 108], [122, 214], [92, 262], [-20, 236]], 14), '#ffb48a', 7);
+    shape(c, ell(-112, 160, 13, 13), '#ffc49a', (c, p) => softEdge(c, p, -4, -4, '#d9705a', .7, 3)); shape(c, ell(-24, 250, 13, 13), '#ffc49a', (c, p) => softEdge(c, p, -4, -4, '#d9705a', .7, 3));
+  });
+}
+function gripHand(c) { limb(c, blob([[-74, 34], [-64, -20], [-20, -56], [30, -60], [70, -40], [92, -4], [92, 32], [50, 44], [-20, 44]]), { sh: [10, -14], dab: [60, -30, 70, 60, '#ffd0a0', .7] }); for (const [x, y] of [[-34, 34], [0, 40], [36, 40], [70, 32]]) limb(c, tube([[x, y - 34], [x - 2, y + 8]], 34, 32), { sh: [5, -8], dab: [x + 10, y - 10, 24, 30, '#ffd0a0', .5] }); }
+exports.finish = { vig: .4 };
+exports.draw = (c, t, T) => {
+  const push = E.io(inv(2.95, 4.15, t)), near = t >= 3.4 ? 1 : 0, slump = E.io(inv(3.65, 4.25, t)), peer = kf(t, [[1.45, 0], [1.8, 1, E.io], [2.72, 1], [3.1, 0, E.io]]), sh = kf(t, [[.62, 0], [.72, 1], [1.05, 1], [1.2, 0]]), br = Math.sin(t * 2.5) * 3, sigh = kf(t, [[4.6, 0], [4.9, -8], [5.35, 10], [6.2, 5]]);
+  const cx = lerp(960 + t * 4, 866, near), cy = lerp(540, kf(t, [[3.6, 572], [4.25, 608], [6.2, 598]]), near), z = lerp(1.01 + t * .006, 1.17 + (t - 3.4) * .008, near);
+  const hand = kf(t, [[0, [934, 470]], [1.45, [934, 480]], [1.8, [886, 482], E.io], [2.72, [886, 486]], [3.15, [1010, 566], E.io], [4.0, [1034, 598], E.io], [6.2, [1040, 603]]]); hand[1] += br * .4 + Math.sin(t * 46) * 7 * sh; hand[0] += Math.sin(t * 40) * 4 * sh;
+  L.cam(c, { x: cx, y: cy, z }, c => {
+    layer(c, 'purse:bg', c => { c.translate(200, 200); bg(c); }, -200, -200, 2320, 1500);
+    // lamplight cone
+    const beam = c => { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = lg(c, 1580, 130, 1200, 960, [[0, alpha('#ff9a4a', .62)], [.45, alpha('#d9604a', .4)], [1, alpha('#c9503c', .16)]]); c.beginPath(); c.moveTo(1392, 152); c.lineTo(660, 900); c.lineTo(2100, 900); c.lineTo(1776, 152); c.fill(); c.restore(); dab(c, 1582, 200, 420, 260, '#ffb060', .35); }; layer(c, 'purse:beam', c => { c.translate(200, 200); beam(c); }, -200, -200, 2520, 1500);
+    c.save(); c.translate(1582, -40); c.rotate(Math.sin(t * 1.4) * .012); c.translate(-1582, 40); layer(c, 'purse:lamp', c => { c.translate(0, 200); lampBack(c); }, 0, -200, 1920, 800); c.restore();
+    const hd = kf(t, [[0, [604, 462, -.21]], [.6, [604, 462, -.2]], [1.45, [600, 466, -.2]], [1.8, [648, 440, -.16], E.io], [2.72, [646, 444, -.18]], [3.1, [596, 470, -.22], E.io], [3.65, [592, 474, -.2]], [4.25, [634, 632, .05], E.io], [6.2, [636, 640, .07]]]), hs = lerp(.627, .64, slump);
+    hd[1] += br * (1 - slump * .5) + sigh; const dy = slump * 40;
+    at(c, hd[0], hd[1], { s: hs, r: hd[2] * .55 }, c => G.backHair(c, { far: .62, hairSway: Math.sin(t * 2) * 8 + sigh + sh * 8 * Math.sin(t * 20) }));
+    limb(c, tube([[540, 560 + dy], [508, 640 + dy]], 96, 120), { sh: [0, 44], shA: .8 });
+    // far arm holding the purse up
+    const [e, w] = L.ik([650, 690 + dy], [hand[0] - 30, hand[1] + 30], 200, 190, 1);
+    limb(c, tube([[650, 700 + dy], e, w], 110, 72), { sh: [6, -24], dab: [860, 560, 160, 120, '#ffc89a', .5] });
+    cloth(c, blob([[150, 900, .3], [190, 770], [290, 640 + dy], [430, 606 + dy], [560, 610 + dy], [640, 680 + dy], [650, 780 + dy * .5], [600, 900, .3]]), { sh: [30, -30], dab: [600, 660, 150, 160, '#ff7a3a', .6] });
+    cloth(c, blob([[560, 596 + dy], [650, 600 + dy], [722, 660 + dy], [736, 740 + dy], [690, 790 + dy], [612, 790 + dy], [560, 720 + dy]]), { col: '#ec5530', sh: [18, -20], dab: [700, 650 + dy, 90, 90, '#ff9450', .8] });
+    at(c, hand[0], hand[1], { r: slump * .12 }, c => { purse(c, t, sh); gripHand(c); });
+    const lidK = Math.max(1 - blink(t, [.42, 2.68, 5.05], .16), kf(t, [[2.6, 0], [2.68, .95], [2.86, .95], [3.0, 0], [3.4, .05], [4.4, .1], [5.1, .24], [6.2, .3]]), kf(t, [[5.35, 0], [5.55, 1], [5.95, 1], [6.1, .4]]));
+    at(c, hd[0], hd[1], { s: hs, r: hd[2] + wob(t * .9, 3) * .015 }, c => G.head34(c, { far: .62,
+      look: kf(t, [[0, [.35, .25]], [.6, [.45, .3]], [1.15, [.55, .1]], [1.3, [.6, -.2]], [1.5, [.5, .2]], [2.9, [.1, .1]], [3.4, [.3, .3]], [4.1, [.35, -.05]], [4.6, [.5, 0]], [5.0, [.55, .25]], [6.2, [.5, .4]]]), lid: lidK, wink: peer > .5 ? 'l' : 0, happyClosed: peer > .5, lidTilt: .14, big: 1.12,
+      brow: { l: [kf(t, [[.6, -4], [.9, -18], [1.5, -4], [1.8, 6], [3, -8], [6, -4]]), lerp(kf(t, [[1.5, -.1], [1.8, .1], [2.8, -.2]]), -.38, push)], r: [kf(t, [[.6, -6], [.9, -18], [1.8, -14], [3, -6]]), lerp(.18, .6, push)] }, archBrow: true, mouth: t < .6 ? 'small' : t < 1.42 ? 'oh' : t < 2.62 ? 'open' : t < 4.3 ? 'sad' : t < 5.1 ? 'small' : 'sad', mouthS: t < .6 ? 1.1 : t < 1.42 ? 1.15 : t < 2.62 ? 1.1 : t < 4.3 ? .62 : .8, nose: 'soft', cheek: 1.1, under: { col: '#ffbf8a', a: .55, x: 240, y: 120, rx: 180, ry: 240 }, hairSway: Math.sin(t * 2) * 6, rimL: [-7, 2, '#ffd9a8', .5] }));
+    // table and everything on it
+    layer(c, 'purse:table', table, 0, 0, 1960, 1200); layer(c, 'purse:web', web, 0, 0); at(c, 1628, 880, { s: .9 }, c => { fill(c, ell(6, 6, 230, 22), alpha('#4a1430', .6)); const ring = 0; c.drawImage(L.cached('purse:phone', 640, 480, c => { c.translate(320, 420); phone(c); }), -320, -420); });
+    cloth(c, blob([[120, 730], [140, 620], [220, 560], [320, 566], [376, 640], [372, 730], [310, 800], [200, 820], [140, 800]].map(([x, y]) => [x + slump * 6, y + dy * .9])), { col: '#ee5a2e', sh: [30, -26], dab: [310, 640 + dy, 110, 110, '#ff8a42', .6] });
+    limb(c, blob([[164, 896, .3], [156, 800], [200, 730], [290, 712], [360, 760], [420, 802], [500, 812], [544, 850], [540, 894, .3], [350, 902]].map(([x, y, k]) => k === undefined ? [x, y + slump * 14] : [x, y, k])), { sh: [24, -16], dab: [480, 820, 170, 70, '#ffbf9a', .8] });
+    // spider on its thread
+    const sp = kf(t, [[3.5, 0], [4.3, 86, E.back], [5, 78], [5.6, 92], [6.2, 84]]); if (t > 3.5) { const x = 1462 + Math.sin(t * 2.6) * 5, y = 668 + sp; stroke(c, L.P(`M1458,650 L${x},${y}`), alpha('#f0c8e8', .7), 2.2); at(c, x, y, { r: Math.sin(t * 2.6) * .12, s: 1.1 }, c => { for (const d of [-1, 1]) for (const [a, b] of [[-10, -4], [-2, 6], [6, 14]]) stroke(c, L.P(`M0,2 Q${d * 14},${a - 8} ${d * 22},${b + 8 + Math.sin(t * 9 + a) * 2}`), '#120a34', 3.4); fill(c, ell(0, 4, 13, 12), '#1a1040'); for (const d of [-1, 1]) { fill(c, ell(d * 5, 1, 4.6, 5 * blink(t, [4.7, 5.7], .2)), '#fff3da'); fill(c, ell(d * 5 + 1, 2, 2, 2.4), '#120a34'); } }); }
+    // moth: startled out of the purse, circles the lamp, settles on the phone
+    if (t > .75) { const m = kf(t, [[.75, [960, 690, .5]], [1.0, [1010, 560, .8], E.out], [1.25, [1130, 420, .9]], [1.6, [1330, 170, .9]], [2.0, [1650, 40, .9]], [2.4, [1880, 130, .9]], [2.9, [1720, 300, .95]], [3.4, [1560, 120, 1]], [3.9, [1420, 80, 1]], [4.5, [1680, 330, .95]], [5.1, [1760, 400, .95]], [5.55, [1640, 548, .9], E.out], [6.3, [1640, 550, .9]]]), rest = t > 5.55; moth(c, m[0] + (rest ? 0 : Math.sin(t * 7) * 14), m[1] + (rest ? 0 : Math.cos(t * 9) * 16), m[2] * 1.05, rest ? t * .12 : t, rest ? 0 : Math.sin(t * 4) * .35); }
+    // dust shaken loose, then a sigh
+    for (let i = 0; i < 12; i++) { const u = (t - .72 - i * .045) / .9; if (u > 0 && u < 1) fill(c, ell(900 + (L.hash(i) - .5) * 130 + (L.hash(i + 4) - .5) * 60 * u, 728 + u * u * 120 + L.hash(i + 8) * 20, 7 + L.hash(i + 2) * 9 + u * 7, 6 + L.hash(i + 2) * 7 + u * 5), alpha('#c9a8b8', .5 * (1 - u))); }
+    for (let i = 0; i < 5; i++) { const u = (t - 5.3 - i * .1) / .85; if (u > 0 && u < 1) fill(c, ell(700 + u * (90 + i * 26), 806 - u * 10 + (i % 2) * 16, 10 + u * 22, 8 + u * 15), alpha('#b9a4e8', .55 * (1 - u))); }
+    L.dust(c, t, { n: 22, a: .5, col: '#ffcfa0' });
+  });
+};
