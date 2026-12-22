@@ -75,6 +75,14 @@ _Avoid_: worker, runner, channel
 The single artifact the orchestrator hands the implementer at the end of fog-mapping: what to build, the scope boundary, the constraints found in the code, and the decisions the user made. A question left unanswered in the brief is unmapped fog.
 _Avoid_: spec, plan, prompt
 
+**Film**:
+One video made with the `making-kurzgesagt-style-videos` skill: the folder `new-film.sh` creates, holding a `film.json`, the engine, and the files that draw it.
+_Avoid_: animation, movie
+
+**Shot**:
+One entry in a film's `film.json`, running from one cut to the next. The file in `scenes/` that draws it is a **scene**; a character or set that several scenes share is a **rig**.
+_Avoid_: clip, sequence
+
 ## Relationships
 
 - A **Bucket** holds many **Skills**; a **Skill** may be a **Promoted skill**

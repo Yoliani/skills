@@ -1,0 +1,7 @@
+# The Moon is leaving us, as slowly as a fingernail grows.
+[pause 0.35]
+Every year, the Moon moves four centimeters away from us.
+That is about as fast as your fingernails grow.
+[pause 0.3]
+So tonight, look up. And wave goodbye.
+[pause 1.4]
