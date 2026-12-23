@@ -64,6 +64,9 @@ keeps coming from the home file. Pass `--rc <path>` (or `POSTHOG_RC`) to skip
 that search and read one file only. `check-config.js` prints which files were
 merged.
 
+Parent directories are not searched. When you run a script from another
+directory, or the file has another name, set `POSTHOG_RC` to its absolute path.
+
 A repo-local `.posthogrc` sits in the working tree, so keep the key in the home
 file, or make sure the local one is gitignored before writing one.
 
@@ -192,17 +195,19 @@ git log -1 --format=%s | ./scripts/annotate.js -f -
 - **A 401 or 403 is either the key or its scopes.** The status code varies by
   endpoint, so the scripts read the response body and name which one it was. A
   scope problem wants wider scopes in the PostHog UI, not a rolled key.
-- **Rate limits are org-wide, not per key.** 240/minute and 1200/hour for
-  analytics endpoints, 2400/hour for `/query/`. Somebody else's script can spend
-  your budget, and a 429 reports the seconds left.
+- **Most rate limits count per personal API key.** Analytics endpoints allow
+  240/minute and 1200/hour. `/query/` is different: 240/minute and 2400/hour,
+  shared by the whole project, so somebody else's script can spend that budget.
+  A 429 reports the seconds left.
 - **`OFFSET` is rejected on `/query/`** for personal API keys, with a 400. Page
   with a keyset on `timestamp` (or `id` for persons) instead.
 - **Queries are cached and capped.** Responses carry `is_cached`, execution is
   capped at 10 seconds, and 3 queries run concurrently per project. A timeout
   wants a shorter time range, not a retry.
-- **Free plans have a monthly read allowance** of 50 TB across API queries.
-  Past it, `/query/` returns a 402 with `api_queries_quota_exceeded`, while
-  cached results keep working.
+- **Queries draw from an hourly read budget** per project, counted in bytes
+  read. Past it, `/query/` returns a 429 with `api_queries_budget_exceeded` and a
+  `Retry-After` header, while cached results keep working. Read less per query:
+  a shorter time range and fewer columns.
 - **Flag `filters` replace wholesale.** `update-flag.js` reads the flag, edits
   the release condition groups, and sends the whole `filters` object back,
   because a partial PATCH would drop the conditions it did not mention.
