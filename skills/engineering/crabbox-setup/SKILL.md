@@ -91,8 +91,11 @@ Notes:
   *clears* the inherited value; omit the key to inherit it. Profile allowlists
   stay additive.
 - A `.crabboxignore` at repo root appends to `sync.exclude`.
-- `tiny` and `small` classes exist for smoke checks and small repos; use them
-  instead of `standard` for cheap lanes.
+- For a cloud provider, always set `class`. The default is `beast`, the largest
+  and most expensive size. Use `tiny` or `small` for smoke checks and small repos.
+- Without a `lease:` block, a lease lives 30 minutes, with a 30-minute idle
+  timeout. The maximum lifetime is 4 hours. `CRABBOX_MAX_TTL` can raise it to
+  24 hours, and a broker applies its own policy.
 - `machine0` is a built-in SSH-lease provider with live size/GPU pricing,
   persistent VMs, explicit suspend/resume, native versioned images, and a
   tunneled Linux desktop.
@@ -107,6 +110,8 @@ Notes:
   ```yaml
   static: { host: my-box.local, user: alice, port: "22", workRoot: /home/alice/crabbox }
   ```
+  An explicit `port` is the only port crabbox tries. If you omit it, crabbox can
+  fall back to port 22.
 - Provider-specific sections (`aws:`, `gcp:`, `azure:`, `proxmox:`, `daytona:`, …)
   are documented at crabbox.sh/features/configuration.html. Provider secrets go in
   env vars, not files.
@@ -117,12 +122,16 @@ Notes:
 ## Step 4 — gitignore + commit
 
 Add crabbox runtime artifacts to `.gitignore`: `.crabbox`, `evidence/`, `.cbx-*.id`,
-`.cbx-*.sandbox`. Then **commit** — crabbox only skips re-uploading when the working
-tree matches `HEAD`, so uncommitted trees sync slowly every run.
+`.cbx-*.sandbox`. Then commit the config.
 
-Sync **requires a Git workspace**: a non-Git workdir fails with diagnostics before
-the lease is even acquired, and native Jujutsu workspaces are rejected outright
-(colocated Git repos are fine). Without Git, your only path is `--no-sync`.
+Sync sends the files that `git ls-files` reports: tracked files, plus untracked
+files that are not ignored. Three kinds of workspace work:
+
+- **Git checkout**: the default.
+- **Native Jujutsu workspace** (Git-backed): works on ordinary SSH leases, and
+  needs `jj` installed locally. Crabbox syncs the exact `@` tree.
+- **Plain directory**: set `sync.source: directory` and a nonempty
+  `sync.include`. Git must still be installed.
 
 ## Step 5 — Verify
 
@@ -161,6 +170,12 @@ For day-to-day workflows, call the Skill tool with `crabbox-usage`.
   Wrap this in a shell function (e.g. `crabbox-mac`) for a per-host alias.
   What profiles *are* for: per-lane `env`, `envAllow`, `presets` (named command
   templates), `doctor` tool checks, and `artifactGlobs`.
+- **One static host holds one claim per static ID.** When a second repo uses the
+  same host, crabbox refuses with `lease ... is claimed by repo ...`. Give each
+  repo a stable ID of its own: `static.id` in its `.crabbox.yaml`, or
+  `CRABBOX_STATIC_ID=<id>`. Each ID gets its own claim and its own
+  `<workRoot>/<id>/<repo>` folder. Do not use `--reclaim` to share a host: it
+  takes over the lease and the folder of the other repo.
 - **Boxes boot minimal by design**: a `crabbox` user, git, rsync, curl, jq —
   nothing else. Language runtimes, Docker, and dependencies are *project* setup:
   use Actions hydration (`crabbox init` scaffolds the workflow; `crabbox prewarm`
@@ -168,11 +183,10 @@ For day-to-day workflows, call the Skill tool with `crabbox-usage`.
   Linux lease. Two carve-outs: managed WSL2 installs a Node/npm baseline and runs
   workloads as the non-root `crabbox` user with passwordless sudo, and managed
   macOS installs a pinned Node when Node/npm are missing. To *check* what's there
-  before a run, use preflight probes —
-  `run.preflightTools` in config or `crabbox run --preflight --preflight-tools
-  python,python3`. Opt-in probes include `go`, `cargo`, `cmake`, `uv`,
-  `python`, and `python3` (plus `make` on POSIX/WSL2); `default` keeps the
-  built-ins. Probes only report availability; they never install anything.
+  before a run, use preflight probes: `run.preflightTools` in config or
+  `crabbox run --preflight --preflight-tools default,python3`.
+  `crabbox preflight-tools` lists every probe, its targets, and the defaults.
+  Probes only report availability; they never install anything.
 - Per-lease SSH keys are generated locally under
   `<user-config>/crabbox/testboxes/<lease-id>/id_ed25519`; the broker never sees
   private keys, and command I/O streams directly CLI↔box (broker is control
