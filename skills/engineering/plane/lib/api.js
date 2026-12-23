@@ -131,7 +131,8 @@ export function getApiKey() {
     const searched = RC_PATHS.length > 0 ? RC_PATHS.join(", ") : "no rc file found";
     die(
       `no API key found (looked at PLANE_API_KEY and ${searched})`,
-      "Create ~/.planesorc (or a .planesorc in this directory):",
+      "If the config file is somewhere else, set PLANE_RC or pass --rc <path>.",
+      "Otherwise create ~/.planesorc (or a .planesorc in this directory):",
       "  [auth]",
       "  api_key=plane_api_...",
       "  [defaults]",
@@ -154,6 +155,7 @@ export function requireWorkspace(explicit) {
   if (!workspace) {
     die(
       "--workspace is required (or set workspace in ~/.planesorc [defaults])",
+      "If the config file is somewhere else, set PLANE_RC or pass --rc <path>.",
       "The slug is the first path segment in the Plane UI URL: https://app.plane.so/<workspace>/"
     );
   }

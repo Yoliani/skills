@@ -164,7 +164,8 @@ export function getToken() {
     const searched = RC_PATHS.length > 0 ? RC_PATHS.join(", ") : "no rc file found";
     die(
       `no token found (looked at SONAR_TOKEN and ${searched})`,
-      "Create ~/.sonarrc (or a .sonarrc in this directory):",
+      "If the config file is somewhere else, set SONAR_RC or pass --rc <path>.",
+      "Otherwise create ~/.sonarrc (or a .sonarrc in this directory):",
       "  [auth]",
       "  token=squ_...",
       "  [defaults]",

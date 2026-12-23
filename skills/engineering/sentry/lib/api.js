@@ -147,7 +147,8 @@ export function getAuthToken() {
   if (!token) {
     const searched = RC_PATHS.length > 0 ? RC_PATHS.join(", ") : "no rc file found";
     console.error(`Error: no auth token found (looked at SENTRY_AUTH_TOKEN and ${searched})`);
-    console.error("Add one to ~/.sentryclirc (or a .sentryclirc in this directory):");
+    console.error("If the config file is somewhere else, set SENTRY_RC or pass --rc <path>.");
+    console.error("Otherwise add one to ~/.sentryclirc (or a .sentryclirc in this directory):");
     console.error("  [auth]");
     console.error("  token=<token>");
     console.error("  [defaults]");
