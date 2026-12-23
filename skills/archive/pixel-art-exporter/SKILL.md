@@ -1,6 +1,7 @@
 ---
 name: pixel-art-exporter
 description: Export Aseprite sprites to PNG, animated GIF, or spritesheets with JSON metadata, at pixel-perfect scales. Use when the user wants to save or deliver pixel art as files, pick a spritesheet layout, or prepare assets for a game engine (Unity, Godot, Phaser) or the web.
+license: "MIT, copied from https://github.com/willibrandon/pixel-plugin"
 allowed-tools: Read, mcp__aseprite__export_png, mcp__aseprite__export_gif, mcp__aseprite__export_spritesheet, mcp__aseprite__get_sprite_info
 ---
 

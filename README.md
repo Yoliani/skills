@@ -70,13 +70,7 @@ Tied to my own setup and voice.
 
 - **[unslop](./skills/personal/unslop/SKILL.md)** — Remove AI tells from prose and restore human voice, preserving meaning and intended tone.
 - **[writing-style](./skills/personal/writing-style/SKILL.md)** — Full prose style for anything read as writing: docs, READMEs, PR descriptions, posts, emails, long design answers.
-- **[pixel-art-creator](./skills/personal/pixel-art-creator/SKILL.md)** — Create new pixel art sprites from scratch: canvas, layers, and basic drawing primitives.
-- **[pixel-art-animator](./skills/personal/pixel-art-animator/SKILL.md)** — Build sprite animations with frames, animation tags, and onion skinning.
-- **[pixel-art-professional](./skills/personal/pixel-art-professional/SKILL.md)** — Apply advanced techniques: dithering, palette optimization, anti-aliasing, outlining.
-- **[pixel-art-exporter](./skills/personal/pixel-art-exporter/SKILL.md)** — Export sprites to PNG, GIF, or spritesheets with JSON metadata for game engines.
 - **[making-kurzgesagt-style-videos](./skills/personal/making-kurzgesagt-style-videos/SKILL.md)**: Make an animated video in a Kurzgesagt-like style with every frame drawn in code, from an idea, a script, or a reference video. Includes the drawing engine, style and story guides, example scenes, and offline narration.
-
-The four `pixel-art-*` skills are copied from [willibrandon/pixel-plugin](https://github.com/willibrandon/pixel-plugin) (MIT) and require its Aseprite MCP server to be configured.
 
 The example scenes in `making-kurzgesagt-style-videos` are redrawn from [a video by @EmperorYTA](https://x.com/EmperorYTA/status/2135211998971355445); its [NOTICE](./skills/personal/making-kurzgesagt-style-videos/NOTICE) says what may be reused.
 
