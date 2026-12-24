@@ -116,7 +116,8 @@ export function getApiKey() {
     const searched = RC_PATHS.length > 0 ? RC_PATHS.join(", ") : "no rc file found";
     die(
       `no personal API key found (looked at POSTHOG_PERSONAL_API_KEY and ${searched})`,
-      "Create ~/.posthogrc (or a .posthogrc in this directory):",
+      "If the config file is somewhere else, set POSTHOG_RC or pass --rc <path>.",
+      "Otherwise create ~/.posthogrc (or a .posthogrc in this directory):",
       "  [auth]",
       "  personal_api_key=phx_...",
       "  [defaults]",
@@ -176,18 +177,19 @@ export async function request(path, options = {}) {
   });
 
   if (res.status === 429) {
-    const retry = res.headers.get("Retry-After");
-    throw new Error(
-      `rate limited by PostHog${retry ? `; retry in ~${retry}s` : ""}. ` +
-        "Limits are 240/min and 1200/hour for analytics endpoints, 2400/hour for /query/, " +
-        "and they apply to the whole organization rather than to one key."
-    );
-  }
-
-  if (res.status === 402) {
     const text = await res.text();
+    const retry = res.headers.get("Retry-After");
+    const wait = retry ? `; retry in ~${retry}s` : "";
+    if (text.includes("api_queries_budget_exceeded")) {
+      throw new Error(
+        `the project's hourly query read budget is spent${wait}. ` +
+          "Use a shorter time range and fewer columns to read less per query."
+      );
+    }
     throw new Error(
-      `402 from PostHog, which usually means the free-plan query allowance is spent: ${text.slice(0, 300)}`
+      `rate limited by PostHog${wait}. ` +
+        "Analytics endpoints allow 240/min and 1200/hour per key. " +
+        "/query/ allows 240/min and 2400/hour for the whole project."
     );
   }
 

@@ -52,7 +52,6 @@ Skills for daily code work.
 - **[native-web-search](./skills/engineering/native-web-search/SKILL.md)**: Run a web search from the shell and get a written research summary from a fast model with native search, or ranked results from Exa, always with full source URLs.
 - **[web-browser](./skills/engineering/web-browser/SKILL.md)** — Drive real Chrome over the DevTools Protocol: navigate, evaluate JS, screenshot, emulate mobile devices, dismiss cookie banners, and tail console/network logs.
 - **[herdr-relay](./skills/engineering/herdr-relay/SKILL.md)**: Orchestrate a task across Herdr agents: map the fog with the user, hand a brief to an implementer (`pi`, or `amp` on request), and have a separate `pi` review the choices and the implementation until the review comes back clean. Routes each piece of work to a Herdr pane, a subagent, or a dispatched session, and works whether the orchestrator is Claude Code, `amp`, `pi`, or `omp`.
-
 - **[simplification-pass](./skills/engineering/simplification-pass/SKILL.md)** — After a diff exists, look for simplification opportunities that result in net less code: drop overdefensive validations, overly generalized or one-time-use helpers, and tests that are redundant or not valuable enough. If there are none, say so.
 - **[incremental-commits](./skills/engineering/incremental-commits/SKILL.md)** — Break finished work into incremental commits stacked on each other. Each commit should ship reviewable incremental work — not tiny one-liners, and not one mega commit.
 - **[api-documentation-pass](./skills/engineering/api-documentation-pass/SKILL.md)** — Do an inline API and documentation pass on a diff, written as if it were public developer documentation, and check that new or changed names are idiomatic (Go in the original wording; use the project's language otherwise).
@@ -68,15 +67,9 @@ General workflow tools, not code-specific.
 
 Tied to my own setup and voice.
 
-- **[unslop](./skills/personal/unslop/SKILL.md)** — Remove AI tells from prose and restore human voice, preserving meaning and intended tone.
-- **[writing-style](./skills/personal/writing-style/SKILL.md)** — Full prose style for anything read as writing: docs, READMEs, PR descriptions, posts, emails, long design answers.
-- **[pixel-art-creator](./skills/personal/pixel-art-creator/SKILL.md)** — Create new pixel art sprites from scratch: canvas, layers, and basic drawing primitives.
-- **[pixel-art-animator](./skills/personal/pixel-art-animator/SKILL.md)** — Build sprite animations with frames, animation tags, and onion skinning.
-- **[pixel-art-professional](./skills/personal/pixel-art-professional/SKILL.md)** — Apply advanced techniques: dithering, palette optimization, anti-aliasing, outlining.
-- **[pixel-art-exporter](./skills/personal/pixel-art-exporter/SKILL.md)** — Export sprites to PNG, GIF, or spritesheets with JSON metadata for game engines.
+- **[unslop](./skills/personal/unslop/SKILL.md)**: Find and remove AI tells from prose, and keep the meaning.
+- **[writing-style](./skills/personal/writing-style/SKILL.md)**: Prose style based on ASD-STE100 Simplified Technical English, for anything read as writing: docs, READMEs, PR descriptions, posts, emails, long design answers.
 - **[making-kurzgesagt-style-videos](./skills/personal/making-kurzgesagt-style-videos/SKILL.md)**: Make an animated video in a Kurzgesagt-like style with every frame drawn in code, from an idea, a script, or a reference video. Includes the drawing engine, style and story guides, example scenes, and offline narration.
-
-The four `pixel-art-*` skills are copied from [willibrandon/pixel-plugin](https://github.com/willibrandon/pixel-plugin) (MIT) and require its Aseprite MCP server to be configured.
 
 The example scenes in `making-kurzgesagt-style-videos` are redrawn from [a video by @EmperorYTA](https://x.com/EmperorYTA/status/2135211998971355445); its [NOTICE](./skills/personal/making-kurzgesagt-style-videos/NOTICE) says what may be reused.
 

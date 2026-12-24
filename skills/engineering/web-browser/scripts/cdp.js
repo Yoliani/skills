@@ -2,8 +2,6 @@
  * Minimal CDP client - no puppeteer, no hangs
  */
 
-import WebSocket from "ws";
-
 const DEBUG_HOST = process.env.BROWSER_DEBUG_HOST || "localhost";
 const DEBUG_PORT = Number(process.env.BROWSER_DEBUG_PORT || 9222);
 const DEBUG_HTTP_URL = `http://${DEBUG_HOST}:${DEBUG_PORT}`;
@@ -54,13 +52,13 @@ export async function connect(timeout = 5000) {
         reject(new Error("WebSocket connect timeout"));
       }, timeout);
 
-      ws.on("open", () => {
+      ws.addEventListener("open", () => {
         clearTimeout(connectTimeout);
         resolve(new CDP(ws));
       });
-      ws.on("error", (e) => {
+      ws.addEventListener("error", (event) => {
         clearTimeout(connectTimeout);
-        reject(e);
+        reject(event.error ?? new Error("WebSocket connection failed"));
       });
     });
   } catch (e) {
@@ -82,8 +80,8 @@ class CDP {
     this.sessions = new Map();
     this.eventHandlers = new Map();
 
-    ws.on("message", (data) => {
-      const msg = JSON.parse(data.toString());
+    ws.addEventListener("message", ({ data }) => {
+      const msg = JSON.parse(data);
       if (msg.id && this.callbacks.has(msg.id)) {
         const { resolve, reject } = this.callbacks.get(msg.id);
         this.callbacks.delete(msg.id);

@@ -40,8 +40,10 @@ grep -o 'pts_time:[0-9.]*' "$work/showinfo.log"   # timestamp of each scene fram
 **Interval sampling** — fills the gaps between scene changes. Pick the interval so the whole video yields roughly 30–60 frames (`interval = duration / 40`, minimum 1s):
 
 ```bash
-ffmpeg -i "$vid" -vf "fps=1/$interval" "$work/frames/t_%04d.png"   # frame N is at (N-1)*interval seconds
+ffmpeg -i "$vid" -vf "fps=1/${interval}:round=up" "$work/frames/t_%04d.png"   # frame N is at (N-1)*interval seconds
 ```
+
+Keep `round=up`. Without it, ffmpeg takes each frame from the middle of its interval, and every timestamp you report is wrong by half an interval.
 
 If a scene-change frame count explodes (screen recordings with cursor noise), raise the threshold to `0.4`; if it finds almost nothing, drop to `0.2`.
 

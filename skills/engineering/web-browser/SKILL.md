@@ -19,7 +19,7 @@ Minimal CDP tools for collaborative site exploration.
 
 Starts Chrome with remote debugging (default port `:9222`). **Agents should use `--headless` by default** because it is less disruptive and supports navigation, evaluation, screenshots, emulation, and logging. User extensions are disabled for headless launches; a copied profile still provides its cookies and other browser state, but extension-based features are unavailable. Headed launches continue to load extensions normally. Use headed mode only when a person needs to see or interact with the browser, such as for `pick.js`, manual authentication, or debugging a headless-specific difference.
 
-The start script only reuses a running browser when its profile and launch settings match. Close the running skill browser before switching between headless and headed mode.
+The start script only reuses a running browser when its profile and launch settings match. Stop the running skill browser before switching between headless and headed mode. Changing the debugging port does **not** isolate the profile: startup refuses to modify a profile already used on another port.
 
 Profile behavior:
 - Default mode uses: `~/.cache/agent-web/browser/fresh-profile`
@@ -27,7 +27,7 @@ Profile behavior:
 - The skill **does not attach to your live Chrome profile directly**
 - If `:9222` is already used by an unknown instance, start will fail instead of reusing it
 
-If Chrome is installed in a non-standard location, set:
+Requires Node 22 or later; there is nothing to install. The script looks in `/Applications` for Chrome, Chromium, Brave, Edge, and Helium, in that order. For any other browser or location, set:
 
 ```bash
 BROWSER_BIN=/path/to/chrome ./scripts/start.js --headless
@@ -38,6 +38,16 @@ Optional debug endpoint override:
 ```bash
 BROWSER_DEBUG_PORT=9333 ./scripts/start.js --headless
 ```
+
+## Stop Chrome
+
+```bash
+./scripts/stop.js                          # Stop skill Chrome on :9222
+BROWSER_DEBUG_PORT=9333 ./scripts/stop.js  # Stop skill Chrome on :9333
+./scripts/stop.js --all                    # Stop all skill Chrome instances
+```
+
+Run it when the task is done, and before `--reset-profile` or a mode switch. It stops only processes that use the skill's cached profiles, never the user's own browser, and it keeps cookies and other cached state.
 
 ## Navigate
 
@@ -147,4 +157,4 @@ Summarize network responses:
 
 ## Source
 
-Vendored from [mitsuhiko/agent-stuff](https://github.com/mitsuhiko/agent-stuff/tree/main/skills/web-browser). Re-pull upstream when the CDP scripts drift.
+Vendored from [mitsuhiko/agent-stuff](https://github.com/mitsuhiko/agent-stuff/tree/main/skills/web-browser). Two local changes to keep on a re-pull: `cdp.js` uses Node's built-in `WebSocket` instead of the `ws` package, and `start.js` looks for more browsers.

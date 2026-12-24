@@ -637,7 +637,7 @@ async function runExaSearch({ query, purpose, numResults, fresh, includeText, ti
 		type: model || "auto",
 		contents: {
 			// Score highlights against the purpose so the excerpts answer why we searched.
-			highlights: { query: purpose, numSentences: 3, highlightsPerUrl: 3 },
+			highlights: { query: purpose, maxCharacters: 1200 },
 			...(includeText ? { text: { maxCharacters: 4000, verbosity: "compact" } } : {}),
 		},
 	};

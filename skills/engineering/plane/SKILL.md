@@ -47,6 +47,9 @@ the key keeps coming from the home file. Pass `--rc <path>` (or `PLANE_RC`) to
 skip that search and read one file only. `check-config.js` prints which files
 were merged.
 
+Parent directories are not searched. When you run a script from another
+directory, or the file has another name, set `PLANE_RC` to its absolute path.
+
 A repo-local `.planesorc` sits in the working tree, so keep the key in the home
 file, or make sure the local one is gitignored before writing one.
 

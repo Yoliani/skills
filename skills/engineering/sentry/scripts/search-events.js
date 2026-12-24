@@ -215,6 +215,7 @@ async function main() {
 
   if (!options.org) {
     console.error("Error: --org is required (or set org in ~/.sentryclirc [defaults])");
+    console.error("If the config file is somewhere else, set SENTRY_RC or pass --rc <path>.");
     console.error("Run with --help for usage information");
     process.exit(1);
   }

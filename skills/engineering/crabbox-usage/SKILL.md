@@ -26,12 +26,14 @@ run also gets a `run_<hex>` record (see `history`) for logs/events/results.
 Config precedence: flags > env > repo `.crabbox.yaml` > user config > defaults.
 
 Lease expiry: `expiresAt = min(createdAt + ttl, lastTouchedAt + idleTimeout)`
-(defaults 90m TTL / 30m idle). The CLI heartbeats while a command runs, so long
-runs don't idle out; an *idle warm box* does. Override per lease:
-`crabbox warmup --ttl 8h --idle-timeout 4h`.
+(defaults: 30m TTL, 30m idle; maximum TTL: 4h). The CLI heartbeats while a
+command runs, so long runs do not idle out; an *idle warm box* does. For work
+longer than 30 minutes, set the lifetime when you create the box:
+`crabbox warmup --ttl 4h --idle-timeout 2h`. Later, `crabbox extend <slug> --by 30m`
+adds time, if the provider and the policy allow it.
 
-Sync is smart: git-seeds the base tree remotely, rsyncs only the diff, and skips
-entirely when local/remote fingerprints match — another reason to commit first.
+Sync seeds the Git tree from `origin` on the box, then sends only the files that
+differ. It skips the transfer when the local and remote fingerprints match.
 
 ## One-shot runs
 
@@ -45,15 +47,15 @@ crabbox run --script ./ci/check.sh       # upload + run a standalone script
 crabbox run --attest receipt.json -- pnpm test   # signed receipt (→ crabbox verify)
 ```
 
-**Commit before running** — sync is skipped when the tree matches `HEAD`, so
-uncommitted changes mean a full re-upload each run. Sync also **requires a Git
-workspace**: non-Git workdirs fail before the lease is acquired, and native
-Jujutsu workspaces are rejected (colocated Git is fine). `--no-sync` is the only
-escape.
+You do not have to commit first. Uncommitted changes and untracked files are
+sent too, unless Git ignores them. A pushed `HEAD` makes the first sync faster,
+because the box can fetch that commit from `origin`. For a Jujutsu workspace or a
+directory without Git, call the Skill tool with `crabbox-setup` and read Step 4.
 
 `--preflight` probes only *report* what's installed — they never install anything.
-Pick probes with `--preflight-tools python,python3` or `run.preflightTools` in
-config; `default` keeps the built-ins, `none` disables them.
+Pick probes with `--preflight-tools default,python3` or `run.preflightTools` in
+config; `default` keeps the built-ins, `none` disables them. List them all with
+`crabbox preflight-tools`.
 
 `--attest <path>` writes an Ed25519-signed receipt even on a non-zero exit
 (SSH leases use schema v2, binding outcome, command digest, timing, and log
@@ -90,7 +92,8 @@ box, not in `$HOME` — `cd` there.
 `crabbox warmup --lease-id cbx_<12 hex>` requests a fixed, idempotent lease ID:
 replaying the same create intent adopts the existing box instead of leasing a
 second one, drift fails with `lease_id_conflict`, and a released ID is
-single-use (direct AWS, Machine0, local-container, and coordinator leases).
+single-use. Providers that support it list `fixed-lease-id` in
+`crabbox providers`.
 Useful when an orchestrator may retry a warmup it cannot confirm.
 
 UI-capable boxes: `crabbox warmup --desktop --browser --code`, then
@@ -107,6 +110,7 @@ different provider needs no `--provider` flag (an explicit one still wins).
 
 ```sh
 crabbox list                     # your boxes (add --provider X to filter)
+crabbox claims list              # which repo holds each box, from local state
 crabbox status --id <slug>       # lease state; --wait blocks until ready
 crabbox inspect --id <slug>      # lease/provider details; --json for scripts
 crabbox receipt <run-id>         # retrieve + verify a stored brokered receipt
@@ -187,7 +191,9 @@ is recovery, not an ownership bypass: it needs both flags, refuses slugs, and
 providers without a verified adoption contract reject it. `cleanup` has no
 `--force`.
 
-Cheap lanes: `--class tiny` / `--class small` for smoke checks and small repos.
+Set the class on every cloud lease. The default is `beast`, the largest and most
+expensive size. Use `--class tiny` or `--class small` for smoke checks and small
+repos.
 
 Leases are TTL-bounded (`lease.ttl`, `lease.idleTimeout`), but don't rely on it:
 release explicitly. Direct Daytona now maps those onto its native wall-clock TTL
@@ -201,6 +207,10 @@ delegated providers may not auto-stop at all and forgotten boxes keep billing.
   surface: `screenshot`, `vnc`, `tunnel`, artifact globs all work, and there is
   no exec time cap. File copy: `crabbox cp` (or scp/rsync via the connection
   `crabbox ssh` prints).
+- **Static hosts**: one repo holds the host per static ID. If a run fails with
+  `lease ... is claimed by repo ...`, set a stable ID for this repo and run
+  again: `CRABBOX_STATIC_ID=<repo-name> crabbox run -- <cmd>`. Do not add
+  `--reclaim`: it takes over the lease and the folder of the other repo.
 - **`ports` is provider-opt-in**, and only `docker-sandbox` and `codesandbox`
   implement it. Everywhere else, reach a remote port with `crabbox tunnel`
   (loopback-only) or `crabbox egress`; providers without a native port bridge
